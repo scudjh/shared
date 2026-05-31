@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>제24회 대한체육회장배 전국생활체육빙상대회</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Bebas+Neue&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ice: #e8f4fd;
+    --deep: #0a1628;
+    --mid: #0d2347;
+    --blue: #1a56db;
+    --cyan: #06b6d4;
+    --gold: #f59e0b;
+    --silver: #94a3b8;
+    --bronze: #cd7c3a;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --card: rgba(13,35,71,0.85);
+    --border: rgba(6,182,212,0.2);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--deep);
+    color: var(--text);
+    font-family: 'Noto Sans KR', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Animated ice background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 50%, rgba(6,182,212,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(26,86,219,0.12) 0%, transparent 50%),
+      radial-gradient(ellipse at 60% 80%, rgba(6,182,212,0.06) 0%, transparent 40%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .header {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: 48px 24px 36px;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(180deg, rgba(6,182,212,0.06) 0%, transparent 100%);
+  }
+
+  .header-badge {
+    display: inline-block;
+    font-family: 'Orbitron', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    color: var(--cyan);
+    text-transform: uppercase;
+    border: 1px solid var(--border);
+    padding: 6px 18px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    background: rgba(6,182,212,0.05);
+  }
+
+  .header h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(28px, 5vw, 52px);
+    letter-spacing: 2px;
+    color: #fff;
+    line-height: 1.1;
+    margin-bottom: 8px;
+  }
+
+  .header h1 span { color: var(--cyan); }
+
+  .header-sub {
+    font-size: 13px;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+
+  .header-sub strong { color: var(--silver); }
+
+  /* Snowflake decorations */
+  .flake {
+    position: absolute;
+    color: rgba(6,182,212,0.15);
+    font-size: 60px;
+    animation: float 8s ease-in-out infinite;
+    pointer-events: none;
+  }
+  .flake:nth-child(1) { top: 10px; left: 5%; animation-delay: 0s; }
+  .flake:nth-child(2) { top: 20px; right: 8%; animation-delay: 2s; font-size: 40px; }
+  .flake:nth-child(3) { top: 40px; left: 15%; animation-delay: 4s; font-size: 25px; }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(20deg); }
+  }
+
+  /* Controls */
+  .controls {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10,22,40,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .filter-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .filter-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--cyan);
+    text-transform: uppercase;
+  }
+
+  .filter-btn {
+    background: rgba(13,35,71,0.8);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 7px 16px;
+    border-radius: 6px;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+
+  .filter-btn:hover {
+    border-color: var(--cyan);
+    color: var(--cyan);
+  }
+
+  .filter-btn.active {
+    background: rgba(6,182,212,0.15);
+    border-color: var(--cyan);
+    color: var(--cyan);
+    font-weight: 700;
+  }
+
+  .search-box {
+    background: rgba(13,35,71,0.8);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 7px 14px;
+    border-radius: 6px;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 13px;
+    width: 180px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .search-box::placeholder { color: var(--muted); }
+  .search-box:focus { border-color: var(--cyan); }
+
+  /* Main content */
+  .main {
+    position: relative;
+    z-index: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 32px 16px 64px;
+  }
+
+  /* Category section */
+  .category {
+    margin-bottom: 48px;
+    animation: fadeUp 0.5s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .category-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid;
+  }
+
+  .category-header.male { border-color: rgba(26,86,219,0.5); }
+  .category-header.female { border-color: rgba(236,72,153,0.5); }
+
+  .category-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .category-icon.male { background: rgba(26,86,219,0.2); }
+  .category-icon.female { background: rgba(236,72,153,0.2); }
+
+  .category-title {
+    flex: 1;
+  }
+
+  .category-name {
+    font-family: 'Orbitron', monospace;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #fff;
+  }
+
+  .category-count {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* Distance tabs */
+  .dist-tabs {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+
+  .dist-tab {
+    background: rgba(13,35,71,0.6);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'Orbitron', monospace;
+    letter-spacing: 1px;
+  }
+
+  .dist-tab:hover, .dist-tab.active {
+    background: rgba(6,182,212,0.12);
+    border-color: var(--cyan);
+    color: var(--cyan);
+  }
+
+  /* Table */
+  .rank-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 4px;
+  }
+
+  .rank-table thead th {
+    font-family: 'Orbitron', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--muted);
+    text-transform: uppercase;
+    padding: 10px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .rank-table thead th:first-child { text-align: center; width: 60px; }
+  .rank-table thead th:last-child { text-align: right; }
+
+  .rank-row {
+    background: var(--card);
+    border: 1px solid rgba(6,182,212,0.08);
+    transition: all 0.2s;
+    cursor: default;
+  }
+
+  .rank-row:hover {
+    background: rgba(6,182,212,0.1);
+    border-color: rgba(6,182,212,0.3);
+    transform: translateX(3px);
+  }
+
+  .rank-row td {
+    padding: 12px 16px;
+    font-size: 13px;
+  }
+
+  .rank-row td:first-child {
+    text-align: center;
+    border-radius: 8px 0 0 8px;
+    width: 60px;
+  }
+
+  .rank-row td:last-child {
+    border-radius: 0 8px 8px 0;
+    text-align: right;
+  }
+
+  /* Rank badges */
+  .rank-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    font-family: 'Orbitron', monospace;
+    font-weight: 900;
+    font-size: 13px;
+  }
+
+  .rank-1 { background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; box-shadow: 0 0 12px rgba(245,158,11,0.4); }
+  .rank-2 { background: linear-gradient(135deg, #94a3b8, #64748b); color: #fff; }
+  .rank-3 { background: linear-gradient(135deg, #cd7c3a, #a5621f); color: #fff; }
+  .rank-other { background: rgba(255,255,255,0.06); color: var(--muted); }
+
+  .name-cell { font-weight: 700; color: #fff; font-size: 14px; }
+  .team-cell { color: var(--muted); font-size: 12px; }
+
+  .time-cell {
+    font-family: 'Orbitron', monospace;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--cyan);
+  }
+
+  .time-cell.dns {
+    color: var(--muted);
+    font-size: 12px;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-weight: 400;
+  }
+
+  /* Top 3 highlight rows */
+  .rank-row.top1 { background: rgba(245,158,11,0.07); border-color: rgba(245,158,11,0.2); }
+  .rank-row.top2 { background: rgba(148,163,184,0.07); border-color: rgba(148,163,184,0.15); }
+  .rank-row.top3 { background: rgba(205,124,58,0.07); border-color: rgba(205,124,58,0.2); }
+
+  /* Stats bar */
+  .stats-bar {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 32px;
+    flex-wrap: wrap;
+  }
+
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 20px;
+    flex: 1;
+    min-width: 120px;
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Orbitron', monospace;
+    font-size: 24px;
+    font-weight: 900;
+    color: var(--cyan);
+  }
+
+  .stat-label {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 2px;
+    letter-spacing: 1px;
+  }
+
+  /* No results */
+  .no-results {
+    text-align: center;
+    padding: 48px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  .divider {
+    width: 40px;
+    height: 2px;
+    background: var(--cyan);
+    margin: 4px auto 0;
+    opacity: 0.4;
+  }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .team-cell { display: none; }
+    .rank-table thead th:nth-child(3) { display: none; }
+    .controls { padding: 12px; gap: 8px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <span class="flake">❄</span>
+  <span class="flake">❄</span>
+  <span class="flake">❄</span>
+  <div class="header-badge">🏒 Official Results · 2026.05.30 · 태릉국제스케이트장</div>
+  <h1>제24회 <span>대한체육회장배</span><br>전국생활체육빙상대회</h1>
+  <div class="header-sub">스피드 스케이팅 · <strong>부문별 기록 순위</strong></div>
+</div>
+
+<div class="controls">
+  <div class="filter-group">
+    <span class="filter-label">성별</span>
+    <button class="filter-btn active" data-gender="all">전체</button>
+    <button class="filter-btn" data-gender="male">남자</button>
+    <button class="filter-btn" data-gender="female">여자</button>
+  </div>
+  <div class="filter-group">
+    <span class="filter-label">검색</span>
+    <input class="search-box" type="text" placeholder="이름 또는 소속 검색..." id="searchInput">
+  </div>
+</div>
+
+<div class="main" id="mainContent"></div>
+
+<script>
+const rawData = {
+  "남자중학부": {
+    gender: "male",
+    distances: {
+      "500M": [
+        { name: "조민재", team: "TEAM JJH", time: "54.28" },
+        { name: "전우성", team: "JYskate", time: "55.32" },
+      ],
+      "1500M": [
+        { name: "전우성", team: "JYskate", time: "1:58.96" },
+      ]
+    }
+  },
+  "남자일반부": {
+    gender: "male",
+    distances: {
+      "500M": [
+        { name: "김태성", team: "김형호", time: "57.17" },
+        { name: "한새별", team: "Speed.K", time: "1:04.32" },
+        { name: "황희용", team: "김형호", time: "1:06.97" },
+        { name: "김성훈", team: "DSC", time: "59.17" },
+        { name: "이용식", team: "권팀", time: "1:15.45" },
+        { name: "이정환", team: "Team-Uep", time: "1:15.51" },
+        { name: "신현서", team: "한국외국어대학교", time: "1:40.87" },
+      ],
+      "1500M": [
+        { name: "김성훈", team: "DSC", time: "2:08.29" },
+        { name: "김태성", team: "김형호", time: "2:10.50" },
+      ]
+    }
+  },
+  "여자중학부": {
+    gender: "female",
+    distances: {
+      "500M": [
+        { name: "강유진", team: "권팀", time: "51.94" },
+        { name: "조수희", team: "jwon", time: "59.66" },
+        { name: "홍윤지", team: "철원빙상연맹", time: "1:01.40" },
+        { name: "이지안", team: "권팀", time: "1:21.61" },
+        { name: "최서윤", team: "N-Prime", time: "1:09.57" },
+        { name: "김아름", team: "S.Team.SSUN", time: "1:41.94" },
+      ],
+      "1500M": [
+        { name: "홍윤지", team: "철원빙상연맹", time: "2:18.35" },
+        { name: "조수희", team: "jwon", time: "2:18.48" },
+        { name: "강유진", team: "권팀", time: "1:46.70" },
+        { name: "홍예원", team: "권팀", time: "DNS" },
+      ]
+    }
+  },
+  "여자일반부": {
+    gender: "female",
+    distances: {
+      "500M": [
+        { name: "원다슬", team: "DSC", time: "1:10.49" },
+        { name: "이채민", team: "한국외국어대학교", time: "1:11.20" },
+        { name: "이은아", team: "팀 아이스워커스(IWSC)", time: "1:12.92" },
+        { name: "차성원", team: "팀 알바트로스(SAC)", time: "1:12.99" },
+        { name: "김도혜", team: "DSC", time: "1:15.84" },
+        { name: "유다인", team: "한국외국어대학교", time: "1:22.32" },
+        { name: "김목은", team: "KWSC", time: "1:24.97" },
+        { name: "류의진", team: "TEAM.DJ", time: "1:26.16" },
+        { name: "임일선", team: "팀 알바트로스(SAC)", time: "1:49.46" },
+        { name: "김태윤", team: "MIN TEAM", time: "1:11.98" },
+      ]
+    }
+  },
+  "남자유치부": {
+    gender: "male",
+    distances: {
+      "500M": [
+        { name: "이시안", team: "DSC", time: "20.90" },
+        { name: "김도훈", team: "TEAM.DJ", time: "22.61" },
+        { name: "이지한", team: "해나무유치원", time: "22.79" },
+        { name: "이유준", team: "S.Team.SSUN", time: "23.05" },
+        { name: "정다온", team: "청원유치원", time: "21.32" },
+        { name: "정민건", team: "성민유치원", time: "25.71" },
+        { name: "문하진", team: "HIFS", time: "29.89" },
+        { name: "노유찬", team: "김형호", time: "30.37" },
+        { name: "박유준", team: "jwon", time: "31.05" },
+        { name: "김아인", team: "수지푸르니어린이집", time: "31.17" },
+        { name: "윤재현", team: "청솔창의어린이집", time: "33.37" },
+        { name: "정유준", team: "성북생명숲 어린이집", time: "35.51" },
+        { name: "한재윤", team: "광운대 HC 클럽", time: "35.30" },
+        { name: "권도헌", team: "광운대 HC 클럽", time: "49.10" },
+        { name: "김서현", team: "DSC", time: "50.52" },
+        { name: "연한", team: "Team-Uep", time: "49.46" },
+        { name: "서도원", team: "라트 어린이집", time: "1:19.18" },
+        { name: "고하준", team: "TEAM SKI", time: "1:20.90" },
+      ],
+      "800M": [
+        { name: "이윤슬", team: "중앙기독유치원", time: "41.46" },
+        { name: "정유준", team: "성북생명숲 어린이집", time: "35.51" },
+      ]
+    }
+  },
+  "여자유치부": {
+    gender: "female",
+    distances: {
+      "500M": [
+        { name: "채린", team: "SU_SKATING", time: "29.86" },
+        { name: "유지온", team: "중앙기독유치원", time: "40.00" },
+        { name: "최호정", team: "C-GATE", time: "58.32" },
+        { name: "정은유", team: "철원빙상연맹", time: "44.40" },
+        { name: "장은재", team: "DSC", time: "39.06" },
+        { name: "김지율", team: "team ski", time: "32.29" },
+        { name: "김서율", team: "원스케이팅클럽", time: "31.81" },
+        { name: "이노엘", team: "넘버원", time: "35.00" },
+        { name: "정이설", team: "성북생명숲 어린이집", time: "35.64" },
+        { name: "은이서", team: "RIS키즈어학원", time: "50.67" },
+        { name: "이서하", team: "성민프리미어스쿨", time: "43.34" },
+        { name: "김라희", team: "HIFS", time: "41.21" },
+        { name: "추서인", team: "jwon", time: "1:19.16" },
+      ]
+    }
+  },
+  "남자초등1,2학년": {
+    gender: "male",
+    distances: {
+      "200M": [
+        { name: "김서안", team: "MIN TEAM", time: "25.79" },
+        { name: "유선호", team: "광운대 H.C클럽", time: "28.63" },
+        { name: "배준현", team: "TEAM JOH", time: "28.19" },
+        { name: "서지후", team: "김명석", time: "29.26" },
+        { name: "한동운", team: "권팀", time: "30.66" },
+        { name: "임유준", team: "남달리", time: "31.86" },
+        { name: "손유준", team: "S.Team.SSUN", time: "31.48" },
+        { name: "김리건", team: "MIN TEAM", time: "30.97" },
+        { name: "박선", team: "MIN TEAM", time: "32.01" },
+        { name: "정하빈", team: "팀 알바트로스(SAC)", time: "30.40" },
+        { name: "홍예준", team: "DSC", time: "31.09" },
+        { name: "박유찬", team: "MIN TEAM", time: "31.09" },
+        { name: "추유준", team: "DSC", time: "28.96" },
+        { name: "최승민", team: "권팀", time: "30.82" },
+        { name: "정희승", team: "넘버원", time: "32.32" },
+        { name: "원이든", team: "TEAM JOH", time: "32.50" },
+        { name: "신준한", team: "팀 알바트로스(SAC)", time: "31.58" },
+        { name: "이하준", team: "S.Team.SSUN", time: "32.44" },
+        { name: "안제이", team: "MIN TEAM", time: "32.88" },
+        { name: "최시환", team: "원스케이팅클럽", time: "32.14" },
+        { name: "정은찬", team: "철원빙상연맹", time: "32.08" },
+        { name: "송강현", team: "MIN TEAM", time: "32.21" },
+        { name: "한주원", team: "MIN TEAM", time: "32.57" },
+        { name: "김휘", team: "TEAM.DJ", time: "32.68" },
+        { name: "김이안", team: "jwon", time: "32.74" },
+        { name: "황여준", team: "akh", time: "34.41" },
+        { name: "장윤우", team: "S.Team.SSUN", time: "34.22" },
+        { name: "한서준", team: "jwon", time: "34.25" },
+        { name: "이윤찬", team: "MIN TEAM", time: "34.79" },
+        { name: "장서준", team: "Team-Uep", time: "35.15" },
+        { name: "이준민", team: "MIN TEAM", time: "34.82" },
+        { name: "김리안", team: "MIN TEAM", time: "35.76" },
+        { name: "임건우", team: "MIN TEAM", time: "33.70" },
+        { name: "조효신", team: "김형호", time: "36.14" },
+        { name: "신지호", team: "김명석", time: "36.75" },
+        { name: "서규원", team: "TEAM JJH", time: "37.58" },
+        { name: "권준우", team: "TEAM JJH", time: "36.84" },
+        { name: "박건우", team: "TEAM.JYN", time: "36.78" },
+        { name: "정하빈", team: "팀 알바트로스(SAC)", time: "30.40" },
+        { name: "권채윤", team: "MIN TEAM", time: "35.72" },
+        { name: "김정우", team: "JYskate", time: "33.17" },
+        { name: "정은중", team: "MIN TEAM", time: "35.63" },
+        { name: "고우진", team: "TEAM SKI", time: "37.92" },
+        { name: "고은찬", team: "MIN TEAM", time: "37.81" },
+        { name: "엄태윤", team: "MIN TEAM", time: "32.47" },
+        { name: "장서진", team: "Team-Uep", time: "35.17" },
+        { name: "김태민", team: "DSC", time: "41.88" },
+        { name: "이준서", team: "김형호", time: "36.61" },
+        { name: "맹서준", team: "TEAM.DJ", time: "36.50" },
+        { name: "권우빈", team: "TEAM SKI", time: "32.79" },
+        { name: "오하람", team: "팀JINEE", time: "40.05" },
+        { name: "황준오", team: "jwon", time: "35.51" },
+        { name: "정보찬", team: "김형호", time: "36.49" },
+        { name: "이하준", team: "넘버원", time: "39.91" },
+        { name: "윤하온", team: "MIN TEAM", time: "38.52" },
+        { name: "연훤", team: "Team-Uep", time: "45.68" },
+        { name: "최이준", team: "권효은스케이팅클럽", time: "40.26" },
+        { name: "표지훈", team: "LCE", time: "40.53" },
+        { name: "김건우", team: "팀JINEE", time: "39.26" },
+        { name: "이로하", team: "광운대 H.C클럽", time: "43.75" },
+        { name: "한지운", team: "TEAM JJH", time: "48.64" },
+        { name: "김루이", team: "권팀", time: "41.57" },
+        { name: "김재영", team: "MIN TEAM", time: "35.48" },
+        { name: "박지호", team: "TEAM SKI", time: "38.74" },
+        { name: "노유준", team: "김형호", time: "1:07.24" },
+        { name: "최유찬", team: "남달리", time: "50.67" },
+        { name: "이연우", team: "DSC", time: "53.68" },
+        { name: "이건우", team: "김형호", time: "53.60" },
+        { name: "이윤우", team: "S.Team.SSUN", time: "56.30" },
+        { name: "정원우", team: "MIN TEAM", time: "55.97" },
+        { name: "임선후", team: "TEAM JJH", time: "1:36.94" },
+        { name: "송이현", team: "LCE", time: "1:01.60" },
+        { name: "김지한", team: "MIN TEAM", time: "42.01" },
+      ],
+      "400M": [
+        { name: "김서안", team: "MIN TEAM", time: "51.42" },
+        { name: "추유준", team: "DSC", time: "57.08" },
+        { name: "유선호", team: "광운대 H.C클럽", time: "1:00.38" },
+        { name: "정하빈", team: "팀 알바트로스(SAC)", time: "58.95" },
+        { name: "서지후", team: "김명석", time: "1:04.46" },
+        { name: "홍예준", team: "DSC", time: "1:01.40" },
+        { name: "정은찬", team: "철원빙상연맹", time: "1:01.26" },
+        { name: "임유준", team: "남달리", time: "1:05.30" },
+        { name: "이하준", team: "S.Team.SSUN", time: "1:03.21" },
+        { name: "박선", team: "MIN TEAM", time: "1:02.59" },
+        { name: "엄태윤", team: "MIN TEAM", time: "1:06.07" },
+        { name: "황여준", team: "akh", time: "1:05.40" },
+        { name: "김이안", team: "jwon", time: "1:05.78" },
+        { name: "안제이", team: "MIN TEAM", time: "1:07.83" },
+        { name: "황준오", team: "jwon", time: "1:08.56" },
+        { name: "한동운", team: "권팀", time: "1:09.06" },
+        { name: "신준한", team: "팀 알바트로스(SAC)", time: "1:10.41" },
+        { name: "임건우", team: "MIN TEAM", time: "1:10.47" },
+        { name: "이윤찬", team: "MIN TEAM", time: "1:09.02" },
+        { name: "정은중", team: "MIN TEAM", time: "1:10.57" },
+        { name: "신지호", team: "김명석", time: "1:11.67" },
+        { name: "최이준", team: "권효은스케이팅클럽", time: "1:12.42" },
+        { name: "김리안", team: "MIN TEAM", time: "1:12.83" },
+        { name: "이준서", team: "김형호", time: "1:13.14" },
+        { name: "김루이", team: "권팀", time: "1:17.35" },
+        { name: "김정우", team: "JYskate", time: "1:14.67" },
+        { name: "고은찬", team: "MIN TEAM", time: "1:15.41" },
+        { name: "김태민", team: "DSC", time: "1:20.24" },
+        { name: "노유준", team: "김형호", time: "2:24.75" },
+      ]
+    }
+  },
+  "남자초등3,4학년": {
+    gender: "male",
+    distances: {
+      "200M": [
+        { name: "권예성", team: "꿈꾸는스케이트교실", time: "23.56" },
+        { name: "홍지성", team: "남달리", time: "23.84" },
+        { name: "차우진", team: "경기수원외국인학교", time: "24.71" },
+        { name: "박윤", team: "하남 스킬업아레나", time: "27.71" },
+        { name: "정시윤", team: "철원빙상연맹", time: "26.26" },
+        { name: "문하진", team: "팀 아이스워커스(IWSC)", time: "26.00" },
+        { name: "이서준", team: "팀 알바트로스(SAC)", time: "25.98" },
+        { name: "신호용", team: "akh", time: "26.72" },
+        { name: "윤한비", team: "Team-Uep", time: "26.97" },
+        { name: "정서우", team: "Team-Uep", time: "26.08" },
+        { name: "윤여울", team: "akh", time: "27.83" },
+        { name: "김정우", team: "김형호", time: "27.71" },
+        { name: "전예준", team: "태릉스케이팅클럽", time: "28.48" },
+        { name: "김윤재", team: "jwon", time: "29.20" },
+        { name: "이시준", team: "jwon", time: "28.45" },
+        { name: "정로이", team: "MIN TEAM", time: "31.92" },
+        { name: "최이현", team: "Team-Uep", time: "29.29" },
+        { name: "서태현", team: "남달리", time: "29.94" },
+        { name: "배진서", team: "권팀", time: "29.50" },
+        { name: "이한결", team: "Team-Uep", time: "29.95" },
+        { name: "이시헌", team: "MIN TEAM", time: "30.36" },
+        { name: "이민재", team: "권팀", time: "29.21" },
+        { name: "윤태영", team: "서울태릉빙상클럽", time: "30.80" },
+        { name: "장우진", team: "DSC", time: "29.39" },
+        { name: "석민재", team: "권팀", time: "29.62" },
+        { name: "김서진", team: "의정부시스포츠클럽", time: "29.41" },
+        { name: "최하온", team: "권효은스케이팅클럽", time: "31.54" },
+        { name: "노예준", team: "DSC", time: "36.30" },
+        { name: "김찬의", team: "MIN TEAM", time: "25.02" },
+        { name: "오서우", team: "하남 스킬업아레나", time: "32.25" },
+        { name: "이서준", team: "권팀", time: "32.61" },
+        { name: "전지환", team: "TEAM JJH", time: "31.79" },
+        { name: "정하람", team: "팀 알바트로스(SAC)", time: "29.09" },
+        { name: "홍진호", team: "팀 아이스워커스(IWSC)", time: "33.53" },
+        { name: "장재하", team: "김형호", time: "32.10" },
+        { name: "고주영", team: "TEAM JJH", time: "30.86" },
+        { name: "김주호", team: "하남 스킬업아레나", time: "30.06" },
+        { name: "이누리", team: "김형호", time: "31.49" },
+        { name: "이지윤", team: "남달리", time: "1:07.49" },
+        { name: "정지훈", team: "Team-Uep", time: "30.91" },
+        { name: "심재용", team: "TEAM.JYN", time: "32.29" },
+        { name: "서준우", team: "권팀", time: "39.82" },
+        { name: "김민건", team: "akh", time: "32.16" },
+        { name: "남온후", team: "TEAM.DJ", time: "38.22" },
+        { name: "장민규", team: "태릉스케이팅클럽", time: "33.74" },
+        { name: "윤세준", team: "KWSC", time: "44.17" },
+        { name: "김루하", team: "김형호", time: "34.33" },
+        { name: "백지호", team: "akh", time: "37.95" },
+        { name: "이경헌", team: "Team-Uep", time: "37.28" },
+        { name: "윤희원", team: "DSC", time: "35.90" },
+        { name: "윤여름", team: "akh", time: "37.01" },
+        { name: "김시완", team: "원스케이팅클럽", time: "35.68" },
+        { name: "김시율", team: "akh", time: "36.22" },
+        { name: "최유준", team: "권팀", time: "48.51" },
+        { name: "류이안", team: "DSC", time: "43.82" },
+        { name: "김주원", team: "권팀", time: "33.91" },
+        { name: "정연성", team: "TEAM SKI", time: "39.96" },
+        { name: "구도균", team: "하남 스킬업아레나", time: "46.20" },
+        { name: "유동하", team: "Team-Uep", time: "40.66" },
+        { name: "최최서", team: "Team-Uep", time: "34.87" },
+        { name: "이준서", team: "S.Team.SSUN", time: "46.29" },
+        { name: "김유현", team: "KWSC", time: "44.01" },
+        { name: "임지원", team: "TEAM.DJ", time: "41.25" },
+        { name: "임시후", team: "TEAM JJH", time: "57.09" },
+        { name: "한지우", team: "JYskate", time: "1:20.94" },
+      ],
+      "400M": [
+        { name: "권예성", team: "꿈꾸는스케이트교실", time: "43.23" },
+        { name: "홍지성", team: "남달리", time: "44.80" },
+        { name: "차우진", team: "경기수원외국인학교", time: "46.97" },
+        { name: "이서준", team: "팀 알바트로스(SAC)", time: "47.64" },
+        { name: "정시윤", team: "철원빙상연맹", time: "47.95" },
+        { name: "문하진", team: "팀 아이스워커스(IWSC)", time: "50.15" },
+        { name: "김찬의", team: "MIN TEAM", time: "46.96" },
+        { name: "정준우", team: "팀초원", time: "52.62" },
+        { name: "정하람", team: "팀 알바트로스(SAC)", time: "53.28" },
+        { name: "이시헌", team: "MIN TEAM", time: "55.50" },
+        { name: "장우진", team: "DSC", time: "55.76" },
+        { name: "윤여울", team: "akh", time: "54.93" },
+        { name: "윤희원", team: "DSC", time: "55.64" },
+        { name: "서태현", team: "남달리", time: "57.25" },
+        { name: "박윤", team: "하남 스킬업아레나", time: "58.82" },
+        { name: "배진서", team: "권팀", time: "58.12" },
+        { name: "신호용", team: "akh", time: "58.27" },
+        { name: "이서준", team: "권팀", time: "1:17.21" },
+        { name: "최이현", team: "Team-Uep", time: "59.23" },
+        { name: "이시준", team: "jwon", time: "55.05" },
+        { name: "석민재", team: "권팀", time: "1:03.50" },
+        { name: "김주호", team: "하남 스킬업아레나", time: "1:03.73" },
+        { name: "임지원", team: "TEAM.DJ", time: "1:02.05" },
+        { name: "심재용", team: "TEAM.JYN", time: "1:02.45" },
+        { name: "윤여름", team: "akh", time: "1:02.14" },
+        { name: "김시율", team: "akh", time: "1:03.44" },
+        { name: "노예준", team: "DSC", time: "1:07.11" },
+        { name: "이누리", team: "김형호", time: "1:06.56" },
+        { name: "최하온", team: "권효은스케이팅클럽", time: "1:10.31" },
+        { name: "김민건", team: "akh", time: "1:09.90" },
+        { name: "서준우", team: "권팀", time: "1:09.75" },
+        { name: "정로이", team: "MIN TEAM", time: "1:04.79" },
+        { name: "백지호", team: "akh", time: "1:09.07" },
+        { name: "윤태영", team: "서울태릉빙상클럽", time: "1:07.83" },
+        { name: "김수현", team: "DSC", time: "1:27.51" },
+        { name: "김유현", team: "KWSC", time: "1:26.89" },
+      ]
+    }
+  },
+  "남자초등5,6학년": {
+    gender: "male",
+    distances: {
+      "200M": [
+        { name: "홍지안", team: "MIN TEAM", time: "21.89" },
+        { name: "계민준", team: "광운대 H.C클럽", time: "23.28" },
+        { name: "김한결", team: "철원빙상연맹", time: "24.85" },
+        { name: "최지훈", team: "TEAM이현수", time: "24.18" },
+        { name: "권태서", team: "TEAM.DJ", time: "25.68" },
+        { name: "박서준", team: "철원빙상연맹", time: "23.27" },
+        { name: "김수현", team: "태릉스케이팅클럽", time: "25.50" },
+        { name: "윤건", team: "Team-Uep", time: "24.62" },
+        { name: "김민성", team: "TEAM SKI", time: "25.63" },
+        { name: "최중원", team: "남달리", time: "27.20" },
+        { name: "이정안", team: "jwon", time: "27.04" },
+        { name: "한연수", team: "태릉스케이팅클럽", time: "27.76" },
+        { name: "임준우", team: "DSC", time: "26.47" },
+        { name: "김지오", team: "김형호", time: "26.38" },
+        { name: "김지오", team: "jwon", time: "27.30" },
+        { name: "윤찬", team: "권팀", time: "27.77" },
+        { name: "이지혁", team: "Team-Uep", time: "27.95" },
+        { name: "박준호", team: "권팀", time: "29.65" },
+        { name: "정현우", team: "MIN TEAM", time: "29.08" },
+        { name: "심하준", team: "하남 스킬업아레나", time: "30.04" },
+        { name: "이여준", team: "MIN TEAM", time: "29.29" },
+        { name: "이준섭", team: "MIN TEAM", time: "32.93" },
+        { name: "이상효", team: "팀 알바트로스(SAC)", time: "29.49" },
+        { name: "강준서", team: "권팀", time: "31.75" },
+        { name: "이혁", team: "akh", time: "34.59" },
+        { name: "최수현", team: "TEAM JJH", time: "44.62" },
+        { name: "안준성", team: "TEAM JJH", time: "1:28.98" },
+      ],
+      "400M": [
+        { name: "홍지안", team: "MIN TEAM", time: "42.31" },
+        { name: "최지훈", team: "TEAM이현수", time: "44.99" },
+        { name: "박서준", team: "철원빙상연맹", time: "45.21" },
+        { name: "장석문", team: "TEAM JJH", time: "45.42" },
+        { name: "김한결", team: "철원빙상연맹", time: "47.50" },
+        { name: "김수현", team: "태릉스케이팅클럽", time: "48.21" },
+        { name: "권태서", team: "TEAM.DJ", time: "49.27" },
+        { name: "김민성", team: "TEAM SKI", time: "51.72" },
+        { name: "임준우", team: "DSC", time: "52.81" },
+        { name: "계민준", team: "광운대 H.C클럽", time: "56.79" },
+        { name: "김지오", team: "김형호", time: "53.53" },
+        { name: "한연수", team: "태릉스케이팅클럽", time: "55.62" },
+        { name: "이상효", team: "팀 알바트로스(SAC)", time: "56.38" },
+        { name: "최중원", team: "남달리", time: "57.58" },
+        { name: "박준호", team: "권팀", time: "1:00.42" },
+        { name: "이정안", team: "jwon", time: "1:04.68" },
+        { name: "이혁", team: "akh", time: "1:06.65" },
+      ]
+    }
+  },
+  "여자초등1,2학년": {
+    gender: "female",
+    distances: {
+      "200M": [
+        { name: "정하은", team: "TEAM이현수", time: "28.00" },
+        { name: "이다운", team: "철원빙상연맹", time: "29.14" },
+        { name: "최승온", team: "넘버원", time: "27.83" },
+        { name: "김소예", team: "Team-Uep", time: "29.71" },
+        { name: "김효원", team: "jwon", time: "30.83" },
+        { name: "도린", team: "Team-Uep", time: "31.31" },
+        { name: "강지후", team: "JYskate", time: "31.33" },
+        { name: "박주원", team: "JYskate", time: "31.67" },
+        { name: "최은조", team: "N-Prime", time: "32.58" },
+        { name: "안리빈", team: "N-Prime", time: "32.22" },
+        { name: "윤제나", team: "SPEED", time: "32.00" },
+        { name: "이채은", team: "Team-Uep", time: "31.41" },
+        { name: "남궁하린", team: "꿈꾸는스케이트교실", time: "32.64" },
+        { name: "김서우", team: "권효은스케이팅클럽", time: "32.74" },
+        { name: "한주희", team: "N-Prime", time: "34.20" },
+        { name: "황지온", team: "Team-Uep", time: "33.87" },
+        { name: "이리안", team: "MIN TEAM", time: "33.88" },
+        { name: "김지유", team: "권효은스케이팅클럽", time: "33.53" },
+        { name: "김서윤", team: "MIN TEAM", time: "32.16" },
+        { name: "한유주", team: "Speed.K", time: "34.74" },
+        { name: "박열음", team: "광운대 H.C클럽", time: "35.00" },
+        { name: "문지유", team: "MIN TEAM", time: "37.49" },
+        { name: "이리제", team: "MIN TEAM", time: "38.82" },
+        { name: "안서빈", team: "의정부시스포츠클럽", time: "39.02" },
+        { name: "이나은", team: "팀 알바트로스(SAC)", time: "37.80" },
+        { name: "박시현", team: "남달리", time: "37.63" },
+        { name: "안소민", team: "남달리", time: "38.31" },
+        { name: "마연우", team: "남달리", time: "38.21" },
+        { name: "김새아", team: "권팀", time: "36.22" },
+        { name: "강희원", team: "akh", time: "34.29" },
+        { name: "최아랑", team: "남달리", time: "38.07" },
+        { name: "홍유정", team: "팀 아이스워커스(IWSC)", time: "38.75" },
+        { name: "황재이", team: "N-Prime", time: "38.41" },
+        { name: "한나진", team: "akh", time: "39.15" },
+        { name: "최지안", team: "akh", time: "39.39" },
+        { name: "배아인", team: "TEAM SKI", time: "39.30" },
+        { name: "백승아", team: "철원빙상연맹", time: "39.50" },
+        { name: "황준하", team: "의정부시스포츠클럽", time: "40.68" },
+        { name: "박지윤", team: "TEAM.JYN", time: "41.70" },
+        { name: "김주하", team: "황철", time: "41.25" },
+        { name: "한리원", team: "태릉스케이팅클럽", time: "39.40" },
+        { name: "이지아", team: "MIN TEAM", time: "45.59" },
+        { name: "강하윤", team: "TEAM.DJ", time: "42.68" },
+        { name: "김영빈", team: "서울태릉빙상클럽", time: "42.90" },
+        { name: "정은비", team: "MIN TEAM", time: "43.41" },
+        { name: "이가윤", team: "MIN TEAM", time: "43.05" },
+        { name: "안하율", team: "TEAM.DJ", time: "47.56" },
+        { name: "박예지", team: "LCE", time: "44.93" },
+        { name: "이로운", team: "S.Team.SSUN", time: "44.39" },
+        { name: "강루희", team: "권팀", time: "44.95" },
+        { name: "김제인", team: "남달리", time: "42.86" },
+        { name: "강이을", team: "MIN TEAM", time: "51.33" },
+        { name: "오수아", team: "팀 아이스워커스(IWSC)", time: "1:11.72" },
+        { name: "윤사랑", team: "DSC", time: "51.05" },
+        { name: "김채아", team: "MIN TEAM", time: "49.28" },
+        { name: "김별", team: "S.Team.SSUN", time: "47.42" },
+        { name: "김지안", team: "김형호", time: "50.75" },
+        { name: "김서은", team: "DSC", time: "57.93" },
+        { name: "김나린", team: "TEAM SKI", time: "59.18" },
+        { name: "이지아", team: "KWSC", time: "36.85" },
+      ],
+      "400M": [
+        { name: "정하은", team: "TEAM이현수", time: "52.88" },
+        { name: "이나은", team: "팀 알바트로스(SAC)", time: "51.33" },
+        { name: "이다운", team: "철원빙상연맹", time: "57.30" },
+        { name: "안리빈", team: "N-Prime", time: "59.79" },
+        { name: "박주원", team: "JYskate", time: "1:03.49" },
+        { name: "강지후", team: "JYskate", time: "1:00.36" },
+        { name: "남궁하린", team: "꿈꾸는스케이트교실", time: "1:01.20" },
+        { name: "이리제", team: "MIN TEAM", time: "1:01.67" },
+        { name: "윤제나", team: "SPEED", time: "1:04.28" },
+        { name: "김지유", team: "권효은스케이팅클럽", time: "1:06.94" },
+        { name: "강희원", team: "akh", time: "1:05.48" },
+        { name: "김서우", team: "권효은스케이팅클럽", time: "1:08.60" },
+        { name: "최은조", team: "N-Prime", time: "1:09.25" },
+        { name: "한나진", team: "akh", time: "1:09.08" },
+        { name: "한주희", team: "N-Prime", time: "1:10.90" },
+        { name: "이리안", team: "MIN TEAM", time: "1:12.71" },
+        { name: "박열음", team: "광운대 H.C클럽", time: "1:11.47" },
+        { name: "황재이", team: "N-Prime", time: "1:14.67" },
+        { name: "한리원", team: "태릉스케이팅클럽", time: "1:05.56" },
+        { name: "김서윤", team: "MIN TEAM", time: "1:05.58" },
+        { name: "백승아", team: "철원빙상연맹", time: "1:11.14" },
+        { name: "한유주", team: "Speed.K", time: "1:16.91" },
+        { name: "강이을", team: "MIN TEAM", time: "1:34.28" },
+        { name: "김채아", team: "MIN TEAM", time: "1:20.86" },
+        { name: "정은비", team: "MIN TEAM", time: "1:25.47" },
+        { name: "김지안", team: "김형호", time: "1:36.72" },
+      ]
+    }
+  },
+  "여자초등3,4학년": {
+    gender: "female",
+    distances: {
+      "200M": [
+        { name: "정서은", team: "팀 레볼루션", time: "23.12" },
+        { name: "김보경", team: "팀 아이스워커스(IWSC)", time: "26.84" },
+        { name: "김나연", team: "MIN TEAM", time: "25.69" },
+        { name: "김라온", team: "DSC", time: "24.19" },
+        { name: "김율희", team: "팀 알바트로스(SAC)", time: "26.62" },
+        { name: "이서아", team: "철원빙상연맹", time: "27.10" },
+        { name: "박소이", team: "팀 알바트로스(SAC)", time: "27.31" },
+        { name: "이루리", team: "TEAM SKI", time: "28.19" },
+        { name: "최지안", team: "TEAM SKI", time: "27.44" },
+        { name: "안리솔", team: "N-Prime", time: "27.45" },
+        { name: "황로은", team: "TEAM이현수", time: "29.13" },
+        { name: "안채원", team: "남달리", time: "29.14" },
+        { name: "이수현", team: "팀JINEE", time: "30.48" },
+        { name: "진서윤", team: "MIN TEAM", time: "30.99" },
+        { name: "이루다", team: "권팀", time: "29.76" },
+        { name: "최루아", team: "Team-Uep", time: "29.74" },
+        { name: "홍서윤", team: "권팀", time: "31.49" },
+        { name: "권보경", team: "권팀", time: "30.42" },
+        { name: "김지온", team: "MIN TEAM", time: "28.00" },
+        { name: "박서빈", team: "TEAM.JYN", time: "28.98" },
+        { name: "강이안", team: "MIN TEAM", time: "27.89" },
+        { name: "임서진", team: "DSC", time: "32.86" },
+        { name: "민세아", team: "jwon", time: "32.29" },
+        { name: "원설예", team: "TEAM JOH", time: "32.50" },
+        { name: "강규리", team: "김형호", time: "30.44" },
+        { name: "오수아", team: "LCE", time: "31.48" },
+        { name: "최서윤", team: "N-Prime", time: "35.59" },
+        { name: "이서윤", team: "MIN TEAM", time: "37.83" },
+        { name: "박나율", team: "akh", time: "40.68" },
+        { name: "김나윤", team: "MIN TEAM", time: "32.44" },
+        { name: "장소윤", team: "권팀", time: "33.18" },
+        { name: "박하린", team: "DSC", time: "34.46" },
+        { name: "이설", team: "권팀", time: "34.77" },
+        { name: "이다올", team: "Team-Uep", time: "38.87" },
+        { name: "양서윤", team: "태릉스케이팅클럽", time: "39.60" },
+        { name: "박유밀", team: "S.Team.SSUN", time: "36.21" },
+        { name: "김서인", team: "Team-Uep", time: "44.45" },
+        { name: "김다연", team: "akh", time: "43.64" },
+        { name: "임시현", team: "MIN TEAM", time: "47.36" },
+        { name: "최유주", team: "권팀", time: "48.96" },
+        { name: "박하영", team: "권팀", time: "DNS" },
+        { name: "이다인", team: "KWSC", time: "35.87" },
+        { name: "조하은", team: "권팀", time: "39.62" },
+        { name: "김리윤", team: "JYskate", time: "32.00" },
+      ],
+      "400M": [
+        { name: "정서은", team: "팀 레볼루션", time: "44.97" },
+        { name: "김라온", team: "DSC", time: "45.16" },
+        { name: "강이안", team: "MIN TEAM", time: "48.90" },
+        { name: "김나연", team: "MIN TEAM", time: "47.07" },
+        { name: "장소윤", team: "권팀", time: "47.59" },
+        { name: "이서아", team: "철원빙상연맹", time: "51.42" },
+        { name: "박소이", team: "팀 알바트로스(SAC)", time: "53.86" },
+        { name: "김보경", team: "팀 아이스워커스(IWSC)", time: "51.53" },
+        { name: "정은우", team: "팀초원", time: "52.59" },
+        { name: "최지안", team: "TEAM SKI", time: "52.10" },
+        { name: "안리솔", team: "N-Prime", time: "52.21" },
+        { name: "황로은", team: "TEAM이현수", time: "55.93" },
+        { name: "박서빈", team: "TEAM.JYN", time: "56.82" },
+        { name: "김율희", team: "팀 알바트로스(SAC)", time: "56.14" },
+        { name: "안채원", team: "남달리", time: "56.22" },
+        { name: "이루다", team: "권팀", time: "1:00.46" },
+        { name: "진서윤", team: "MIN TEAM", time: "1:01.75" },
+        { name: "홍서윤", team: "권팀", time: "1:02.99" },
+        { name: "권보경", team: "권팀", time: "1:03.31" },
+        { name: "이설", team: "권팀", time: "1:11.70" },
+        { name: "박나율", team: "akh", time: "1:15.02" },
+        { name: "김리윤", team: "JYskate", time: "1:18.58" },
+        { name: "김나윤", team: "MIN TEAM", time: "1:04.36" },
+        { name: "강규리", team: "김형호", time: "1:09.18" },
+        { name: "최서윤", team: "N-Prime", time: "1:15.66" },
+        { name: "김다연", team: "akh", time: "1:00.03" },
+        { name: "임시현", team: "MIN TEAM", time: "1:47.72" },
+        { name: "박하린", team: "DSC", time: "1:25.87" },
+      ]
+    }
+  },
+  "여자초등5,6학년": {
+    gender: "female",
+    distances: {
+      "200M": [
+        { name: "전수현", team: "철원빙상연맹", time: "25.13" },
+        { name: "송세은", team: "꿈꾸는스케이트교실", time: "25.50" },
+        { name: "정소리", team: "Team Rodem", time: "26.09" },
+        { name: "고유경", team: "MIN TEAM", time: "26.59" },
+        { name: "박소윤", team: "TEAM.JYN", time: "26.14" },
+        { name: "방라온", team: "아이씽스케이트", time: "28.64" },
+        { name: "방가온", team: "아이씽스케이트", time: "27.23" },
+        { name: "박윤지", team: "하남 스킬업아레나", time: "26.69" },
+        { name: "서예주", team: "MIN TEAM", time: "29.95" },
+        { name: "이민아", team: "권팀", time: "29.08" },
+        { name: "최서연", team: "TEAM.DJ", time: "27.57" },
+        { name: "서다혜", team: "광운대 H.C클럽", time: "28.99" },
+        { name: "서유나", team: "철원빙상연맹", time: "29.98" },
+        { name: "남다름", team: "Team-Uep", time: "31.61" },
+        { name: "홍서원", team: "Team-Uep", time: "32.94" },
+        { name: "정시원", team: "THE STANCE", time: "34.87" },
+        { name: "정시율", team: "THE STANCE", time: "44.55" },
+        { name: "김지효", team: "TEAM SKI", time: "38.10" },
+      ],
+      "400M": [
+        { name: "전수현", team: "철원빙상연맹", time: "46.71" },
+        { name: "송세은", team: "꿈꾸는스케이트교실", time: "45.59" },
+        { name: "박윤지", team: "하남 스킬업아레나", time: "49.39" },
+        { name: "정소리", team: "Team Rodem", time: "50.89" },
+        { name: "최서연", team: "TEAM.DJ", time: "51.86" },
+        { name: "방라온", team: "아이씽스케이트", time: "55.39" },
+        { name: "방가온", team: "아이씽스케이트", time: "55.23" },
+        { name: "이민아", team: "권팀", time: "58.67" },
+        { name: "서다혜", team: "광운대 H.C클럽", time: "56.14" },
+        { name: "서예주", team: "MIN TEAM", time: "58.82" },
+        { name: "서유나", team: "철원빙상연맹", time: "59.54" },
+        { name: "정시원", team: "THE STANCE", time: "1:12.34" },
+        { name: "정시율", team: "THE STANCE", time: "1:34.21" },
+      ]
+    }
+  }
+};
+
+// Time to seconds
+function timeToSeconds(t) {
+  if (!t || t === 'DNS') return Infinity;
+  const parts = t.split(':');
+  if (parts.length === 2) return parseFloat(parts[0]) * 60 + parseFloat(parts[1]);
+  return parseFloat(parts[0]);
+}
+
+// Sort and rank
+function getRanked(records) {
+  const valid = records.filter(r => r.time !== 'DNS').sort((a,b) => timeToSeconds(a.time) - timeToSeconds(b.time));
+  const dns = records.filter(r => r.time === 'DNS');
+  return [...valid.map((r, i) => ({...r, rank: i+1})), ...dns.map(r => ({...r, rank: null}))];
+}
+
+// Deduplicate: same name + team in same distance → keep best
+function dedup(records) {
+  const map = {};
+  for (const r of records) {
+    const key = r.name + '|' + r.team;
+    if (!map[key] || timeToSeconds(r.time) < timeToSeconds(map[key].time)) {
+      map[key] = r;
+    }
+  }
+  return Object.values(map);
+}
+
+let activeGender = 'all';
+let searchTerm = '';
+
+function renderAll() {
+  const content = document.getElementById('mainContent');
+  content.innerHTML = '';
+
+  const allCategories = Object.entries(rawData);
+  let totalPlayers = 0, totalRaces = 0;
+
+  const filtered = allCategories.filter(([cat, data]) => {
+    if (activeGender !== 'all' && data.gender !== activeGender) return false;
+    return true;
+  });
+
+  // Stats
+  filtered.forEach(([,d]) => {
+    Object.values(d.distances).forEach(recs => {
+      totalRaces++;
+      totalPlayers += recs.length;
+    });
+  });
+
+  const statsBar = document.createElement('div');
+  statsBar.className = 'stats-bar';
+  statsBar.innerHTML = `
+    <div class="stat-card"><div class="stat-num">${filtered.length}</div><div class="stat-label">참가 부문</div></div>
+    <div class="stat-card"><div class="stat-num">${Object.values(rawData).reduce((a, d) => a + Object.keys(d.distances).length, 0)}</div><div class="stat-label">종목 수</div></div>
+    <div class="stat-card"><div class="stat-num">${totalPlayers}</div><div class="stat-label">총 기록 수</div></div>
+  `;
+  content.appendChild(statsBar);
+
+  filtered.forEach(([catName, catData], catIdx) => {
+    const section = document.createElement('div');
+    section.className = 'category';
+    section.style.animationDelay = (catIdx * 0.06) + 's';
+
+    const isMale = catData.gender === 'male';
+    const genderClass = isMale ? 'male' : 'female';
+    const genderIcon = isMale ? '🏂' : '⛸️';
+
+    const distKeys = Object.keys(catData.distances);
+
+    // Build tabs
+    let tabsHTML = distKeys.map((d, i) =>
+      `<button class="dist-tab ${i===0?'active':''}" data-cat="${catIdx}" data-dist="${d}">${d}</button>`
+    ).join('');
+
+    section.innerHTML = `
+      <div class="category-header ${genderClass}">
+        <div class="category-icon ${genderClass}">${genderIcon}</div>
+        <div class="category-title">
+          <div class="category-name">${catName}</div>
+          <div class="category-count">${distKeys.join(' · ')} · ${Object.values(catData.distances).reduce((a,b)=>a+b.length,0)}명</div>
+        </div>
+      </div>
+      <div class="dist-tabs">${tabsHTML}</div>
+      <div class="table-wrap" id="table-${catIdx}"></div>
+    `;
+    content.appendChild(section);
+
+    function renderTable(dist) {
+      const records = dedup(catData.distances[dist]);
+      const ranked = getRanked(records);
+      const filtered2 = searchTerm
+        ? ranked.filter(r => r.name.includes(searchTerm) || r.team.includes(searchTerm))
+        : ranked;
+
+      const wrap = document.getElementById(`table-${catIdx}`);
+      if (filtered2.length === 0) {
+        wrap.innerHTML = `<div class="no-results">검색 결과가 없습니다.</div>`;
+        return;
+      }
+
+      let rows = filtered2.map(r => {
+        const rankClass = r.rank === 1 ? 'top1' : r.rank === 2 ? 'top2' : r.rank === 3 ? 'top3' : '';
+        const badgeClass = r.rank === 1 ? 'rank-1' : r.rank === 2 ? 'rank-2' : r.rank === 3 ? 'rank-3' : 'rank-other';
+        const badgeText = r.rank ? r.rank : '-';
+        const timeClass = r.time === 'DNS' ? 'dns' : '';
+        return `
+          <tr class="rank-row ${rankClass}">
+            <td><span class="rank-badge ${badgeClass}">${badgeText}</span></td>
+            <td class="name-cell">${r.name}</td>
+            <td class="team-cell">${r.team}</td>
+            <td class="time-cell ${timeClass}">${r.time === 'DNS' ? '기권/미출발' : r.time}</td>
+          </tr>`;
+      }).join('');
+
+      wrap.innerHTML = `
+        <table class="rank-table">
+          <thead>
+            <tr>
+              <th>순위</th>
+              <th>이름</th>
+              <th>소속</th>
+              <th>기록</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>`;
+    }
+
+    // Initial render
+    renderTable(distKeys[0]);
+
+    // Tab clicks
+    section.querySelectorAll('.dist-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        section.querySelectorAll('.dist-tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderTable(btn.dataset.dist);
+      });
+    });
+
+    section._renderTable = renderTable;
+    section._distKeys = distKeys;
+    section._catIdx = catIdx;
+  });
+
+  // Store refs for search
+  content._sections = Array.from(content.querySelectorAll('.category'));
+}
+
+// Re-render all tables on search
+function reRenderTables() {
+  document.querySelectorAll('.category').forEach(sec => {
+    if (sec._renderTable) {
+      const activeDist = sec.querySelector('.dist-tab.active');
+      if (activeDist) sec._renderTable(activeDist.dataset.dist);
+    }
+  });
+}
+
+// Gender filter
+document.querySelectorAll('[data-gender]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('[data-gender]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeGender = btn.dataset.gender;
+    renderAll();
+  });
+});
+
+// Search
+document.getElementById('searchInput').addEventListener('input', e => {
+  searchTerm = e.target.value.trim();
+  // Re-render visible tables only
+  document.querySelectorAll('.category').forEach(sec => {
+    if (sec._renderTable) {
+      const activeDist = sec.querySelector('.dist-tab.active');
+      if (activeDist) sec._renderTable(activeDist.dataset.dist);
+    }
+  });
+});
+
+renderAll();
+</script>
+</body>
+</html>
